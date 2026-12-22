@@ -5,11 +5,25 @@ import { pathToFileURL } from 'node:url'
 const login = 'venkatvellapalem'
 const site = 'https://venkatvellapalem.vercel.app'
 
-// GitHub's own dark surfaces and blue scale, so the graphics sit inside the page.
-const color = { page: '#0d1117', raised: '#151b23', line: '#3d444d', soft: '#262c36', text: '#f0f6fc', muted: '#9198a1', link: '#4493f8', blue: '#388bfd', bright: '#79c0ff' }
-const ramp = { NONE: '#1b222c', FIRST_QUARTILE: '#0d3a86', SECOND_QUARTILE: '#1158c7', THIRD_QUARTILE: '#388bfd', FOURTH_QUARTILE: '#79c0ff' }
-// Left and right faces of a column, each a darker step of its top.
-const faces = { FIRST_QUARTILE: ['#0a2c66', '#071f49'], SECOND_QUARTILE: ['#0d419d', '#0a2f73'], THIRD_QUARTILE: ['#1f6feb', '#144eac'], FOURTH_QUARTILE: ['#388bfd', '#1f63cc'] }
+// GitHub's own surfaces and blues for each theme, so the graphics sit inside the page.
+// Faces are the left and right sides of a column, each a darker step of its top. Busier days run brighter on dark and deeper on light.
+const themes = {
+  dark: {
+    color: { page: '#0d1117', raised: '#151b23', line: '#3d444d', soft: '#262c36', text: '#f0f6fc', muted: '#9198a1', link: '#4493f8', blue: '#388bfd', bright: '#79c0ff' },
+    ramp: { NONE: '#1b222c', FIRST_QUARTILE: '#0d3a86', SECOND_QUARTILE: '#1158c7', THIRD_QUARTILE: '#388bfd', FOURTH_QUARTILE: '#79c0ff' },
+    faces: { FIRST_QUARTILE: ['#0a2c66', '#071f49'], SECOND_QUARTILE: ['#0d419d', '#0a2f73'], THIRD_QUARTILE: ['#1f6feb', '#144eac'], FOURTH_QUARTILE: ['#388bfd', '#1f63cc'] },
+    flash: 1.7,
+  },
+  light: {
+    color: { page: '#ffffff', raised: '#f6f8fa', line: '#d1d9e0', soft: '#e4e9ee', text: '#1f2328', muted: '#59636e', link: '#0969da', blue: '#0969da', bright: '#0550ae' },
+    ramp: { NONE: '#e9edf2', FIRST_QUARTILE: '#b6e3ff', SECOND_QUARTILE: '#80ccff', THIRD_QUARTILE: '#4aa3ff', FOURTH_QUARTILE: '#1a75e0' },
+    faces: { FIRST_QUARTILE: ['#93d2fb', '#74bdf0'], SECOND_QUARTILE: ['#54aeff', '#3b94ea'], THIRD_QUARTILE: ['#218bff', '#0f6fdc'], FOURTH_QUARTILE: ['#0a58b8', '#063f8a'] },
+    flash: 1.25,
+  },
+}
+// The theme being drawn; render() sets it before each synchronous pass.
+let { color, ramp, faces, flash } = themes.dark
+const levels = Object.keys(ramp)
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const projects = [
@@ -60,7 +74,7 @@ const panel = (width, height) => `<rect x=".5" y=".5" width="${width - 1}" heigh
 export function summarize(user) {
   const calendar = user.contributionsCollection.contributionCalendar
   const weeks = calendar.weeks.map((week) => week.contributionDays.map((day) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isInteger(day.contributionCount) || !(day.contributionLevel in ramp)) throw new Error('Unexpected contribution day')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isInteger(day.contributionCount) || !levels.includes(day.contributionLevel)) throw new Error('Unexpected contribution day')
     return { date: day.date, count: day.contributionCount, level: day.contributionLevel, weekday: new Date(day.date + 'T00:00:00Z').getUTCDay() }
   }))
   const days = weeks.flat()
@@ -69,24 +83,19 @@ export function summarize(user) {
 
   let run = 0
   let streak = 0
-  const byMonth = new Map()
   for (const day of days) {
     run = day.count ? run + 1 : 0
     streak = Math.max(streak, run)
-    byMonth.set(day.date.slice(0, 7), (byMonth.get(day.date.slice(0, 7)) ?? 0) + day.count)
   }
-  const monthly = [...byMonth].map(([key, count]) => ({ name: `${months[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`, count }))
 
   const repos = user.repositories.nodes
   const languages = new Map()
   for (const repo of repos) for (const { node } of repo.languages.edges) languages.set(node.name, (languages.get(node.name) ?? 0) + 1)
 
   return {
-    weeks, total, streak, monthly,
+    weeks, total, streak,
     active: days.filter((day) => day.count).length,
     bestDay: days.reduce((best, day) => (day.count > best.count ? day : best)),
-    bestMonth: monthly.reduce((best, month) => (month.count > best.count ? month : best)),
-    repoCount: repos.length,
     languages: [...languages].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 5),
     stack: Object.fromEntries(repos.map((repo) => [repo.name, repo.languages.edges.slice(0, 2).map(({ node }) => node.name).join(', ') || 'Documentation'])),
   }
@@ -156,7 +165,7 @@ ${statBody}`
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .l{animation:wave 9s ease-out var(--p) infinite}
 .caret{fill:${color.blue};animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@keyframes wave{0%{filter:brightness(1)}4%{filter:brightness(1.7)}18%,100%{filter:brightness(1)}}`
+@keyframes wave{0%{filter:brightness(1)}4%{filter:brightness(${flash})}18%,100%{filter:brightness(1)}}`
   return svg(width, height, `${headlineText} ${data.total} contributions in the last year across ${data.active} active days, drawn as a skyline.`, body, css)
 }
 
@@ -234,7 +243,10 @@ ${compact
 
 function readme(data) {
   // Widths are percentages with no gaps between images, so nothing can wrap or drift at any column size.
-  const image = (file, alt, width = '100%') => `<picture><source media="(max-width: 900px)" srcset="assets/${file}-compact.svg"><img src="assets/${file}.svg" width="${width}" align="top" alt="${esc(alt)}"></picture>`
+  const image = (file, alt, width = '100%') => {
+    const source = (media, path) => `<source media="${media}" srcset="assets/${path}.svg">`
+    return `<picture>${source('(prefers-color-scheme: dark) and (max-width: 900px)', `dark/${file}-compact`)}${source('(prefers-color-scheme: dark)', `dark/${file}`)}${source('(max-width: 900px)', `light/${file}-compact`)}<img src="assets/light/${file}.svg" width="${width}" align="top" alt="${esc(alt)}"></picture>`
+  }
   const table = (name, title, rows) => `<p>${image(name, title)}${rows.map((row) => `<a href="${row.url}">${image(`${name}-${row.id}`, `${row.title}: ${row.about}`)}</a>`).join('')}</p>`
   return `<!-- Generated by generate.mjs. Edit that file, not this one. -->
 <p><a href="${site}">${image('skyline', `${headlineText} ${data.total} contributions in the last year, ${data.active} active days, longest streak ${plural(data.streak, 'day')}.`)}</a></p>
@@ -248,15 +260,6 @@ ${table('lore', 'The lore', lore)}
 ${table('work', 'Stuff I shipped', projectRows(data))}
 
 Got a security problem, a CTF team or a wild idea? [Slide into my inbox](${site}/contact).
-
-<details>
-<summary>Contributions by month</summary>
-
-| Month | Contributions |
-| :-- | --: |
-${data.monthly.map((month) => `| ${month.name} | ${month.count} |`).join('\n')}
-
-</details>
 `
 }
 
@@ -265,8 +268,9 @@ const projectRows = (data) => projects.map((item) => ({ ...item, id: item.repo.t
 export function render(user) {
   const data = summarize(user)
   const files = { 'README.md': readme(data) }
-  for (const compact of [false, true]) {
-    const add = (name, source) => { files[`assets/${name}${compact ? '-compact' : ''}.svg`] = source }
+  for (const [theme, compact] of [['dark', false], ['dark', true], ['light', false], ['light', true]]) {
+    ;({ color, ramp, faces, flash } = themes[theme])
+    const add = (name, source) => { files[`assets/${theme}/${name}${compact ? '-compact' : ''}.svg`] = source }
     add('skyline', skyline(data, compact))
     add('insights', insights(data, compact))
     links.forEach((link, i) => add(`link-${link.id}`, linkCell(link, i, compact)))
@@ -299,7 +303,7 @@ async function fetchUser() {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   // Everything renders before anything is written, so a bad response keeps the last good files.
   const files = render(await fetchUser())
-  await mkdir(new URL('./assets/', import.meta.url), { recursive: true })
+  for (const theme of Object.keys(themes)) await mkdir(new URL(`./assets/${theme}/`, import.meta.url), { recursive: true })
   for (const [path, content] of Object.entries(files)) await writeFile(new URL(path, import.meta.url), content)
   console.log(`Wrote ${Object.keys(files).length} files`)
 }

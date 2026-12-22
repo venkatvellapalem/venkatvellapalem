@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="52" viewBox="0 0 800 52" role="img" aria-label="Forensics. 70+ DFIR challenges solved, from memory dumps to stego. Main character arc.">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:13px;fill:#59636e}
+.t{fill:#1f2328;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<path d="M0 0H800V52H0Z" fill="#ffffff"/><path d="M.5 0V52M799.5 0V52" fill="none" stroke="#d1d9e0"/><path d="M0 .5H800" stroke="#d1d9e0"/>
+<text x="24" y="31" style="font-size:14px;font-weight:600;fill:#0969da">Forensics</text><text x="200" y="31">70+ DFIR challenges solved, from memory dumps to stego</text><text x="776" y="31" text-anchor="end" style="font-size:12px">Main character arc</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="64" viewBox="0 0 200 64" role="img" aria-label="LinkedIn, the serious era">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:13px;fill:#59636e}
+.t{fill:#1f2328;font-weight:600}
+.go{animation:go 8s ease-in-out 2.25s infinite}@keyframes go{0%,12%,100%{transform:none}6%{transform:translate(3px,-3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<path d="M0 0H200V64H0Z" fill="#ffffff"/><path d="M0 .5H200M0 63.5H200" fill="none" stroke="#d1d9e0"/><path d="M.5 0V64" stroke="#d1d9e0"/>
+<text x="24" y="28" style="font-size:14px;font-weight:600;fill:#0969da">LinkedIn</text><text x="24" y="47" style="font-size:12px">the serious era</text><path class="go" d="M166 36l8-8M167 28h7v7" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

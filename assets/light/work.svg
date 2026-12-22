@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="46" viewBox="0 0 800 46" role="img" aria-label="Stuff I shipped">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:13px;fill:#59636e}
+.t{fill:#1f2328;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<path d="M.5 46V6.500a6 6 0 0 1 6-6H793.5a6 6 0 0 1 6 6V46" fill="#f6f8fa" stroke="#d1d9e0"/><text class="t" x="24" y="28" style="font-size:14px">Stuff I shipped</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="105" height="50" viewBox="0 0 105 50" role="img" aria-label="Portfolio, the whole vibe">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:13px;fill:#59636e}
+.t{fill:#1f2328;font-weight:600}
+.go{animation:go 8s ease-in-out 2s infinite}@keyframes go{0%,12%,100%{transform:none}6%{transform:translate(3px,-3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<path d="M105 .5H6.500a6 6 0 0 0-6 6V43.5a6 6 0 0 0 6 6H105" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="52.500" y="30" text-anchor="middle" style="font-weight:600;fill:#0969da">Portfolio</text>
+</svg>

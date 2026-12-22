@@ -35,7 +35,6 @@ test('summary matches the calendar', () => {
   assert.equal(data.streak, 4)
   assert.equal(data.active, 293)
   assert.equal(data.bestDay.count, 4)
-  assert.equal(data.monthly.reduce((sum, month) => sum + month.count, 0), data.total)
   assert.deepEqual(data.languages[0], { name: 'Python', count: 2 })
 })
 
@@ -61,6 +60,7 @@ test('graphics are well formed, self-contained and all referenced', () => {
     assert.ok(files['README.md'].includes(name), `${name} is not used`)
   }
   for (const [, path] of files['README.md'].matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(files[path], `${path} is missing`)
-  assert.equal(files['assets/skyline.svg'].match(/class="l"/g).length, 293)
-  assert.ok(files['assets/insights.svg'].includes('A&lt;B&amp;C'))
+  assert.equal(files['assets/dark/skyline.svg'].match(/class="l"/g).length, 293)
+  assert.ok(files['assets/dark/skyline.svg'].includes('#0d1117') && !files['assets/light/skyline.svg'].includes('#0d1117'))
+  assert.ok(files['assets/light/insights.svg'].includes('A&lt;B&amp;C'))
 })
