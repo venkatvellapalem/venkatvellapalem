@@ -57,10 +57,10 @@ test('graphics are well formed, self-contained and all referenced', () => {
   for (const [name, source] of Object.entries(files)) {
     if (!name.endsWith('.svg')) continue
     assertWellFormed(name, source)
-    assert.doesNotMatch(source, /<script|<foreignObject|(?:href|src)="|url\((?!#|data:font)/, name)
+    assert.doesNotMatch(source, /<script|<foreignObject|(?:href|src)="|url\((?!#)/, name)
     assert.ok(files['README.md'].includes(name), `${name} is not used`)
   }
   for (const [, path] of files['README.md'].matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(files[path], `${path} is missing`)
-  assert.equal(files['assets/calendar.svg'].match(/<g class="w"/g).length, 53)
-  assert.ok(files['assets/languages.svg'].includes('A&lt;B&amp;C'))
+  assert.equal(files['assets/skyline.svg'].match(/class="l"/g).length, 293)
+  assert.ok(files['assets/insights.svg'].includes('A&lt;B&amp;C'))
 })
