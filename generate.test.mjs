@@ -64,3 +64,13 @@ test('graphics are well formed, self-contained and all referenced', () => {
   assert.ok(files['assets/dark/skyline.svg'].includes('#0d1117') && !files['assets/light/skyline.svg'].includes('#0d1117'))
   assert.ok(files['assets/light/insights.svg'].includes('A&lt;B&amp;C'))
 })
+
+test('a forced GitHub theme gets its own full-size graphic', () => {
+  const readme = render(fixture())['README.md']
+  for (const picture of readme.match(/<picture>.*?<\/picture>/g)) {
+    for (const theme of ['dark', 'light']) {
+      const forced = [...picture.matchAll(/media="([^"]+)" srcset="([^"]+)"/g)].find(([, media]) => media.includes(`prefers-color-scheme: ${theme}`))
+      assert.match(forced[2], new RegExp(`^assets/${theme}/(?!.*-compact)`))
+    }
+  }
+})
