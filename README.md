@@ -8,11 +8,11 @@
 <a href="https://venkatvellapalem.vercel.app/contact"><img src="assets/link-contact.svg" width="200" alt="Contact"></a>
 </p>
 
-<p align="center"><picture><source media="(max-width: 700px)" srcset="assets/calendar-compact.svg"><img src="assets/calendar.svg" width="100%" alt="827 contributions in the last year, 66 active days, longest streak 6 days."></picture></p>
+<p align="center"><picture><source media="(max-width: 700px)" srcset="assets/calendar-compact.svg"><img src="assets/calendar.svg" width="100%" alt="829 contributions in the last year, 66 active days, longest streak 6 days."></picture></p>
 
 <p align="center">
 <img src="assets/activity.svg" width="410" alt="Weekly contributions over the last year">
-<img src="assets/languages.svg" width="410" alt="Languages by public repository count: Python 7, Dockerfile 5, JavaScript 4, Shell 4, CSS 3">
+<img src="assets/languages.svg" width="410" alt="Languages by public repository count: Python 7, Dockerfile 5, JavaScript 5, Shell 4, CSS 3">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 | Sep 2026 | 155 |
 | Oct 2026 | 39 |
 | Nov 2026 | 68 |
-| Dec 2026 | 193 |
+| Dec 2026 | 195 |
 
 </details>
 
