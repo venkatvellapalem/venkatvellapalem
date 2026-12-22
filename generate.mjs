@@ -6,7 +6,7 @@ const login = 'venkatvellapalem'
 const site = 'https://venkatvellapalem.vercel.app'
 
 // GitHub's own dark surfaces and blue scale, so the graphics sit inside the page.
-const color = { page: '#0d1117', raised: '#151b23', line: '#3d444d', soft: '#262c36', text: '#f0f6fc', muted: '#9198a1', blue: '#388bfd', bright: '#79c0ff' }
+const color = { page: '#0d1117', raised: '#151b23', line: '#3d444d', soft: '#262c36', text: '#f0f6fc', muted: '#9198a1', link: '#4493f8', blue: '#388bfd', bright: '#79c0ff' }
 const ramp = { NONE: '#1b222c', FIRST_QUARTILE: '#0d3a86', SECOND_QUARTILE: '#1158c7', THIRD_QUARTILE: '#388bfd', FOURTH_QUARTILE: '#79c0ff' }
 // Left and right faces of a column, each a darker step of its top.
 const faces = { FIRST_QUARTILE: ['#0a2c66', '#071f49'], SECOND_QUARTILE: ['#0d419d', '#0a2f73'], THIRD_QUARTILE: ['#1f6feb', '#144eac'], FOURTH_QUARTILE: ['#388bfd', '#1f63cc'] }
@@ -21,12 +21,21 @@ const projects = [
   { repo: 'RobustOTP', title: 'RobustOTP', about: 'Email OTP authentication and API' },
 ]
 
-const links = [
-  ['Portfolio', site],
-  ['LinkedIn', 'https://linkedin.com/in/venkatvellapalem'],
-  ['TryHackMe', 'https://tryhackme.com/p/venkatvellapalem'],
-  ['Contact', site + '/contact'],
+const lore = [
+  { id: 'ctf', title: 'CTFs', about: 'Team lead of adjac3nt_n0d3. 1st at DFIR Supraja, 8th at XploitX', tag: 'Rent free in my head', url: site + '/ctfs' },
+  { id: 'forensics', title: 'Forensics', about: '70+ DFIR challenges solved, from memory dumps to stego', tag: 'Main character arc', url: site + '/whoami' },
+  { id: 'research', title: 'Research', about: 'Securing V2X for autonomous vehicles at NIT Puducherry', tag: 'Big brain hours', url: site + '/projects/vehicle-security' },
+  { id: 'certs', title: 'Certs', about: 'CompTIA Security+, Cisco CyberOps, Google Cybersecurity', tag: 'Receipts attached', url: site + '/badges' },
 ]
+
+const links = [
+  { id: 'portfolio', title: 'Portfolio', note: 'the whole vibe', url: site },
+  { id: 'linkedin', title: 'LinkedIn', note: 'the serious era', url: 'https://linkedin.com/in/venkatvellapalem' },
+  { id: 'tryhackme', title: 'TryHackMe', note: 'top 1%, no cap', url: 'https://tryhackme.com/p/venkatvellapalem' },
+  { id: 'ctftime', title: 'CTFtime', note: 'the scoreboard', url: 'https://ctftime.org/team/425304' },
+]
+
+const headlineText = 'Lowkey break things, highkey secure them.'
 
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const n = (value) => Number(value.toFixed(2))
@@ -98,9 +107,9 @@ function monthMarks(weeks, gap = 3) {
 
 // Isometric year: weeks run up and to the right, weekdays run down and to the right.
 function skyline(data, compact) {
-  const [width, height] = compact ? [420, 440] : [800, 410]
+  const [width, height] = compact ? [420, 468] : [800, 410]
   const weeks = compact ? data.weeks.slice(-26) : data.weeks
-  const [ax, ay, bx, by, x0, y0, tall] = compact ? [11.6, -4.6, 9.6, 5.2, 25, 290, 62] : [12.3, -4.3, 10.2, 5.4, 38, 338, 78]
+  const [ax, ay, bx, by, x0, y0, tall] = compact ? [11.6, -4.6, 9.6, 5.2, 25, 318, 62] : [12.3, -4.3, 10.2, 5.4, 38, 338, 78]
   const size = 0.84
   const at = (w, d) => [x0 + w * ax + d * bx, y0 + w * ay + d * by]
   const poly = (points, attributes) => `<path ${attributes}d="M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}Z"/>`
@@ -128,15 +137,17 @@ function skyline(data, compact) {
   const pad = 24
   const statBody = stats.map(([value, label], i) => {
     const x = compact ? pad + i * 130 : 488 + i * 104
-    const y = compact ? 392 : 358
+    const y = compact ? 420 : 358
     return `<text class="t" x="${x}" y="${y}" style="font-size:24px">${value}</text><text x="${x}" y="${y + 20}" style="font-size:12px">${label}</text>`
   }).join('')
-  const intro = compact ? ['SOC automation, threat detection,', 'cloud security and forensics'] : ['SOC automation, threat detection, cloud security and forensics']
+  const [headline, intro] = compact
+    ? [['Lowkey break things,', 'highkey secure them.'], ['Cybersecurity engineer. SOC by day,', 'CTFs by night, research in between.']]
+    : [[headlineText], ['Cybersecurity engineer. SOC by day, CTFs by night, research in between.']]
   const body = `<defs><radialGradient id="glow"><stop stop-color="${color.blue}" stop-opacity=".16"/><stop offset="1" stop-color="${color.blue}" stop-opacity="0"/></radialGradient></defs>
 ${panel(width, height)}
-<ellipse cx="${compact ? 270 : 590}" cy="${compact ? 215 : 165}" rx="${compact ? 145 : 205}" ry="${compact ? 120 : 150}" fill="url(#glow)"/>
-<text class="t" x="${pad}" y="46" style="font-size:24px">Cybersecurity Engineer</text>
-${intro.map((line, i) => `<text x="${pad}" y="${70 + i * 19}" style="font-size:14px">${line}</text>`).join('')}
+<ellipse cx="${compact ? 270 : 590}" cy="${compact ? 243 : 165}" rx="${compact ? 145 : 205}" ry="${compact ? 120 : 150}" fill="url(#glow)"/>
+${headline.map((line, i) => `<text class="t" x="${pad}" y="${46 + i * 29}" style="font-size:24px">${line}${i === headline.length - 1 ? `<tspan class="caret" dx="3" fill="${color.blue}">_</tspan>` : ''}</text>`).join('')}
+${intro.map((line, i) => `<text x="${pad}" y="${42 + headline.length * 29 + i * 19}" style="font-size:14px">${line}</text>`).join('')}
 <g fill="${ramp.NONE}">${floor.join('')}</g>
 ${columns.join('')}
 ${marks}
@@ -144,8 +155,9 @@ ${statBody}`
   const css = `.c{animation:rise .7s cubic-bezier(.2,.72,.22,1) var(--g) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .l{animation:wave 9s ease-out var(--p) infinite}
+.caret{fill:${color.blue};animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 @keyframes wave{0%{filter:brightness(1)}4%{filter:brightness(1.7)}18%,100%{filter:brightness(1)}}`
-  return svg(width, height, `Cybersecurity Engineer. ${data.total} contributions in the last year across ${data.active} active days, drawn as a skyline.`, body, css)
+  return svg(width, height, `${headlineText} ${data.total} contributions in the last year across ${data.active} active days, drawn as a skyline.`, body, css)
 }
 
 function insights(data, compact) {
@@ -187,37 +199,55 @@ ${rows}`
 }
 
 // Header and rows are separate images so each row can link, and stack into one table.
-function workHeader(compact) {
+function tableHeader(title, compact) {
   const width = compact ? 420 : 800
-  return svg(width, 46, 'Selected work', `<path d="M.5 46V6.500a6 6 0 0 1 6-6H${width - 6.5}a6 6 0 0 1 6 6V46" fill="${color.raised}" stroke="${color.line}"/><text class="t" x="24" y="28" style="font-size:14px">Selected work</text>`)
+  return svg(width, 46, title, `<path d="M.5 46V6.500a6 6 0 0 1 6-6H${width - 6.5}a6 6 0 0 1 6 6V46" fill="${color.raised}" stroke="${color.line}"/><text class="t" x="24" y="28" style="font-size:14px">${esc(title)}</text>`)
 }
 
-function workRow(data, { repo, title, about }, last, compact) {
+function tableRow({ title, about, tag }, last, compact) {
   const [width, height] = compact ? [420, 70] : [800, 52]
   const right = width - 0.5
   const frame = last
     ? `M.5 0V${height - 6.5}a6 6 0 0 0 6 6H${width - 6.5}a6 6 0 0 0 6-6V0`
     : `M.5 0V${height}M${right} 0V${height}`
-  const stack = data.stack[repo] ?? 'Repository'
   const body = `${last ? '' : `<path d="M0 0H${width}V${height}H0Z" fill="${color.page}"/>`}<path d="${frame}" fill="${last ? color.page : 'none'}" stroke="${color.line}"/><path d="M0 .5H${width}" stroke="${color.line}"/>
 ${compact
-    ? `<text x="24" y="30" style="font-size:15px;font-weight:600;fill:#4493f8">${esc(title)}</text><text x="396" y="30" text-anchor="end" style="font-size:12px">${esc(stack)}</text><text x="24" y="52">${esc(about)}</text>`
-    : `<text x="24" y="31" style="font-size:14px;font-weight:600;fill:#4493f8">${esc(title)}</text><text x="200" y="31">${esc(about)}</text><text x="776" y="31" text-anchor="end" style="font-size:12px">${esc(stack)}</text>`}`
-  return svg(width, height, `${title}. ${about}. ${stack}.`, body)
+    ? `<text x="24" y="30" style="font-size:15px;font-weight:600;fill:${color.link}">${esc(title)}</text><text x="396" y="30" text-anchor="end" style="font-size:12px">${esc(tag)}</text><text x="24" y="52">${esc(about)}</text>`
+    : `<text x="24" y="31" style="font-size:14px;font-weight:600;fill:${color.link}">${esc(title)}</text><text x="200" y="31">${esc(about)}</text><text x="776" y="31" text-anchor="end" style="font-size:12px">${esc(tag)}</text>`}`
+  return svg(width, height, `${title}. ${about}. ${tag}.`, body)
+}
+
+// Four quarter-width cells that share borders and read as one bar.
+function linkCell({ title, note }, index, compact) {
+  const [width, height] = compact ? [105, 50] : [200, 64]
+  const [end, low] = [width - 0.5, height - 0.5]
+  const shape = index === 0 ? `M${width} .5H6.500a6 6 0 0 0-6 6V${low - 6}a6 6 0 0 0 6 6H${width}`
+    : index === links.length - 1 ? `M0 .5H${end - 6}a6 6 0 0 1 6 6V${low - 6}a6 6 0 0 1-6 6H0`
+      : `M0 .5H${width}M0 ${low}H${width}`
+  const fill = index === 0 || index === links.length - 1 ? '' : `<path d="M0 0H${width}V${height}H0Z" fill="${color.page}"/>`
+  const body = `${fill}<path d="${shape}" fill="${fill ? 'none' : color.page}" stroke="${color.line}"/>${index ? `<path d="M.5 0V${height}" stroke="${color.line}"/>` : ''}
+${compact
+    ? `<text x="52.500" y="30" text-anchor="middle" style="font-weight:600;fill:${color.link}">${title}</text>`
+    : `<text x="24" y="28" style="font-size:14px;font-weight:600;fill:${color.link}">${title}</text><text x="24" y="47" style="font-size:12px">${note}</text><path class="go" d="M166 36l8-8M167 28h7v7" fill="none" stroke="${color.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`}`
+  return svg(width, height, `${title}, ${note}`, body, `.go{animation:go 8s ease-in-out ${2 + index * 0.25}s infinite}@keyframes go{0%,12%,100%{transform:none}6%{transform:translate(3px,-3px)}}`)
 }
 
 function readme(data) {
-  // Every image is full width with no gaps, so nothing can wrap or drift at any column size.
-  const image = (file, alt) => `<picture><source media="(max-width: 900px)" srcset="assets/${file}-compact.svg"><img src="assets/${file}.svg" width="100%" align="top" alt="${esc(alt)}"></picture>`
-  const rows = projects.map((item) => `<a href="https://github.com/${login}/${item.repo}">${image(`work-${item.repo.toLowerCase()}`, `${item.title}: ${item.about}`)}</a>`).join('')
+  // Widths are percentages with no gaps between images, so nothing can wrap or drift at any column size.
+  const image = (file, alt, width = '100%') => `<picture><source media="(max-width: 900px)" srcset="assets/${file}-compact.svg"><img src="assets/${file}.svg" width="${width}" align="top" alt="${esc(alt)}"></picture>`
+  const table = (name, title, rows) => `<p>${image(name, title)}${rows.map((row) => `<a href="${row.url}">${image(`${name}-${row.id}`, `${row.title}: ${row.about}`)}</a>`).join('')}</p>`
   return `<!-- Generated by generate.mjs. Edit that file, not this one. -->
-<p><a href="${site}">${image('skyline', `Cybersecurity Engineer. ${data.total} contributions in the last year, ${data.active} active days, longest streak ${plural(data.streak, 'day')}.`)}</a></p>
+<p><a href="${site}">${image('skyline', `${headlineText} ${data.total} contributions in the last year, ${data.active} active days, longest streak ${plural(data.streak, 'day')}.`)}</a></p>
+
+<p>${links.map((link) => `<a href="${link.url}">${image(`link-${link.id}`, link.title, '25%')}</a>`).join('')}</p>
+
+${table('lore', 'The lore', lore)}
 
 <p>${image('insights', `Weekly activity over the last year. Languages by public repository: ${data.languages.map((language) => `${language.name} ${language.count}`).join(', ')}.`)}</p>
 
-<p>${image('work', 'Selected work')}${rows}</p>
+${table('work', 'Stuff I shipped', projectRows(data))}
 
-${links.map(([label, url]) => `[${label}](${url})`).join(' &nbsp;·&nbsp; ')}
+Got a security problem, a CTF team or a wild idea? [Slide into my inbox](${site}/contact).
 
 <details>
 <summary>Contributions by month</summary>
@@ -230,6 +260,8 @@ ${data.monthly.map((month) => `| ${month.name} | ${month.count} |`).join('\n')}
 `
 }
 
+const projectRows = (data) => projects.map((item) => ({ ...item, id: item.repo.toLowerCase(), tag: data.stack[item.repo] ?? 'Repository', url: `https://github.com/${login}/${item.repo}` }))
+
 export function render(user) {
   const data = summarize(user)
   const files = { 'README.md': readme(data) }
@@ -237,8 +269,11 @@ export function render(user) {
     const add = (name, source) => { files[`assets/${name}${compact ? '-compact' : ''}.svg`] = source }
     add('skyline', skyline(data, compact))
     add('insights', insights(data, compact))
-    add('work', workHeader(compact))
-    projects.forEach((item, i) => add(`work-${item.repo.toLowerCase()}`, workRow(data, item, i === projects.length - 1, compact)))
+    links.forEach((link, i) => add(`link-${link.id}`, linkCell(link, i, compact)))
+    for (const [name, title, rows] of [['lore', 'The lore', lore], ['work', 'Stuff I shipped', projectRows(data)]]) {
+      add(name, tableHeader(title, compact))
+      rows.forEach((row, i) => add(`${name}-${row.id}`, tableRow(row, i === rows.length - 1, compact)))
+    }
   }
   return files
 }
